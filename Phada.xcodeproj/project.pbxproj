@@ -7,19 +7,20 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		511805A62EEADD37004BF334 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 5118059D2EEADD37004BF334 /* Assets.xcassets */; };
+		511805A72EEADD37004BF334 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5118059E2EEADD37004BF334 /* Models.swift */; };
+		511805A82EEADD37004BF334 /* AgentEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5118059F2EEADD37004BF334 /* AgentEnvironment.swift */; };
+		511805A92EEADD37004BF334 /* Preview Content in Resources */ = {isa = PBXBuildFile; fileRef = 511805A02EEADD37004BF334 /* Preview Content */; };
+		511805AA2EEADD37004BF334 /* PhoneAgentApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 511805A12EEADD37004BF334 /* PhoneAgentApp.swift */; };
+		511805AB2EEADD37004BF334 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 511805A22EEADD37004BF334 /* README.md */; };
+		511805AC2EEADD37004BF334 /* Stores.swift in Sources */ = {isa = PBXBuildFile; fileRef = 511805A32EEADD37004BF334 /* Stores.swift */; };
+		511805AE2EEADD37004BF334 /* AgentAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 511805A52EEADD37004BF334 /* AgentAPI.swift */; };
+		511805B02EEADD6C004BF334 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 511805AF2EEADD6C004BF334 /* ContentView.swift */; };
 		51B5EB4C2EE2DC8A008C9F07 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 51B5EB4B2EE2DC8A008C9F07 /* Assets.xcassets */; };
 		51B5EB4F2EE2DC8A008C9F07 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 51B5EB4E2EE2DC8A008C9F07 /* Preview Assets.xcassets */; };
 		51B5EB592EE2DC8A008C9F07 /* PhadaTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51B5EB582EE2DC8A008C9F07 /* PhadaTests.swift */; };
 		51B5EB632EE2DC8A008C9F07 /* PhadaUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51B5EB622EE2DC8A008C9F07 /* PhadaUITests.swift */; };
 		51B5EB652EE2DC8A008C9F07 /* PhadaUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51B5EB642EE2DC8A008C9F07 /* PhadaUITestsLaunchTests.swift */; };
-		51B5EB782EE2DDB2008C9F07 /* AgentEnvironment.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51B5EB712EE2DDB2008C9F07 /* AgentEnvironment.swift */; };
-		51B5EB792EE2DDB3008C9F07 /* AgentAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51B5EB722EE2DDB2008C9F07 /* AgentAPI.swift */; };
-		51B5EB7A2EE2DDB3008C9F07 /* PhoneAgentApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51B5EB732EE2DDB2008C9F07 /* PhoneAgentApp.swift */; };
-		51B5EB7B2EE2DDB3008C9F07 /* Views in Resources */ = {isa = PBXBuildFile; fileRef = 51B5EB742EE2DDB2008C9F07 /* Views */; };
-		51B5EB7C2EE2DDB3008C9F07 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51B5EB752EE2DDB2008C9F07 /* Models.swift */; };
-		51B5EB7D2EE2DDB3008C9F07 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 51B5EB762EE2DDB2008C9F07 /* README.md */; };
-		51B5EB7E2EE2DDB3008C9F07 /* Stores.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51B5EB772EE2DDB2008C9F07 /* Stores.swift */; };
-		51B5EB802EE2DDCD008C9F07 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51B5EB7F2EE2DDCD008C9F07 /* ContentView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -40,6 +41,15 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		5118059D2EEADD37004BF334 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Assets.xcassets; path = Phada/Assets.xcassets; sourceTree = "<group>"; };
+		5118059E2EEADD37004BF334 /* Models.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Models.swift; path = Phada/Models.swift; sourceTree = "<group>"; };
+		5118059F2EEADD37004BF334 /* AgentEnvironment.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = AgentEnvironment.swift; path = Phada/AgentEnvironment.swift; sourceTree = "<group>"; };
+		511805A02EEADD37004BF334 /* Preview Content */ = {isa = PBXFileReference; lastKnownFileType = folder; name = "Preview Content"; path = "Phada/Preview Content"; sourceTree = "<group>"; };
+		511805A12EEADD37004BF334 /* PhoneAgentApp.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = PhoneAgentApp.swift; path = Phada/PhoneAgentApp.swift; sourceTree = "<group>"; };
+		511805A22EEADD37004BF334 /* README.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = Phada/README.md; sourceTree = "<group>"; };
+		511805A32EEADD37004BF334 /* Stores.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Stores.swift; path = Phada/Stores.swift; sourceTree = "<group>"; };
+		511805A52EEADD37004BF334 /* AgentAPI.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = AgentAPI.swift; path = Phada/AgentAPI.swift; sourceTree = "<group>"; };
+		511805AF2EEADD6C004BF334 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		51B5EB442EE2DC87008C9F07 /* Phada.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Phada.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		51B5EB4B2EE2DC8A008C9F07 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		51B5EB4E2EE2DC8A008C9F07 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
@@ -48,14 +58,6 @@
 		51B5EB5E2EE2DC8A008C9F07 /* PhadaUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PhadaUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		51B5EB622EE2DC8A008C9F07 /* PhadaUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhadaUITests.swift; sourceTree = "<group>"; };
 		51B5EB642EE2DC8A008C9F07 /* PhadaUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhadaUITestsLaunchTests.swift; sourceTree = "<group>"; };
-		51B5EB712EE2DDB2008C9F07 /* AgentEnvironment.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = AgentEnvironment.swift; path = "../../../Downloads/mobile 3/ios/AgentEnvironment.swift"; sourceTree = "<group>"; };
-		51B5EB722EE2DDB2008C9F07 /* AgentAPI.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = AgentAPI.swift; path = "../../../Downloads/mobile 3/ios/AgentAPI.swift"; sourceTree = "<group>"; };
-		51B5EB732EE2DDB2008C9F07 /* PhoneAgentApp.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = PhoneAgentApp.swift; path = "../../../Downloads/mobile 3/ios/PhoneAgentApp.swift"; sourceTree = "<group>"; };
-		51B5EB742EE2DDB2008C9F07 /* Views */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Views; path = "../../../Downloads/mobile 3/ios/Views"; sourceTree = "<group>"; };
-		51B5EB752EE2DDB2008C9F07 /* Models.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Models.swift; path = "../../../Downloads/mobile 3/ios/Models.swift"; sourceTree = "<group>"; };
-		51B5EB762EE2DDB2008C9F07 /* README.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = "../../../Downloads/mobile 3/ios/README.md"; sourceTree = "<group>"; };
-		51B5EB772EE2DDB2008C9F07 /* Stores.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = Stores.swift; path = "../../../Downloads/mobile 3/ios/Stores.swift"; sourceTree = "<group>"; };
-		51B5EB7F2EE2DDCD008C9F07 /* ContentView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = ContentView.swift; path = "../../../Downloads/mobile 3/ios/Views/ContentView.swift"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -86,6 +88,15 @@
 		51B5EB3B2EE2DC87008C9F07 = {
 			isa = PBXGroup;
 			children = (
+				511805A52EEADD37004BF334 /* AgentAPI.swift */,
+				5118059F2EEADD37004BF334 /* AgentEnvironment.swift */,
+				5118059D2EEADD37004BF334 /* Assets.xcassets */,
+				5118059E2EEADD37004BF334 /* Models.swift */,
+				511805A12EEADD37004BF334 /* PhoneAgentApp.swift */,
+				511805A02EEADD37004BF334 /* Preview Content */,
+				511805A22EEADD37004BF334 /* README.md */,
+				511805A32EEADD37004BF334 /* Stores.swift */,
+				511805AF2EEADD6C004BF334 /* ContentView.swift */,
 				51B5EB462EE2DC87008C9F07 /* Phada */,
 				51B5EB572EE2DC8A008C9F07 /* PhadaTests */,
 				51B5EB612EE2DC8A008C9F07 /* PhadaUITests */,
@@ -106,14 +117,6 @@
 		51B5EB462EE2DC87008C9F07 /* Phada */ = {
 			isa = PBXGroup;
 			children = (
-				51B5EB722EE2DDB2008C9F07 /* AgentAPI.swift */,
-				51B5EB712EE2DDB2008C9F07 /* AgentEnvironment.swift */,
-				51B5EB752EE2DDB2008C9F07 /* Models.swift */,
-				51B5EB732EE2DDB2008C9F07 /* PhoneAgentApp.swift */,
-				51B5EB762EE2DDB2008C9F07 /* README.md */,
-				51B5EB772EE2DDB2008C9F07 /* Stores.swift */,
-				51B5EB7F2EE2DDCD008C9F07 /* ContentView.swift */,
-				51B5EB742EE2DDB2008C9F07 /* Views */,
 				51B5EB4B2EE2DC8A008C9F07 /* Assets.xcassets */,
 				51B5EB4D2EE2DC8A008C9F07 /* Preview Content */,
 			);
@@ -250,9 +253,10 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				51B5EB7B2EE2DDB3008C9F07 /* Views in Resources */,
+				511805A92EEADD37004BF334 /* Preview Content in Resources */,
 				51B5EB4F2EE2DC8A008C9F07 /* Preview Assets.xcassets in Resources */,
-				51B5EB7D2EE2DDB3008C9F07 /* README.md in Resources */,
+				511805AB2EEADD37004BF334 /* README.md in Resources */,
+				511805A62EEADD37004BF334 /* Assets.xcassets in Resources */,
 				51B5EB4C2EE2DC8A008C9F07 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -278,12 +282,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				51B5EB7E2EE2DDB3008C9F07 /* Stores.swift in Sources */,
-				51B5EB792EE2DDB3008C9F07 /* AgentAPI.swift in Sources */,
-				51B5EB802EE2DDCD008C9F07 /* ContentView.swift in Sources */,
-				51B5EB782EE2DDB2008C9F07 /* AgentEnvironment.swift in Sources */,
-				51B5EB7A2EE2DDB3008C9F07 /* PhoneAgentApp.swift in Sources */,
-				51B5EB7C2EE2DDB3008C9F07 /* Models.swift in Sources */,
+				511805A72EEADD37004BF334 /* Models.swift in Sources */,
+				511805A82EEADD37004BF334 /* AgentEnvironment.swift in Sources */,
+				511805B02EEADD6C004BF334 /* ContentView.swift in Sources */,
+				511805AA2EEADD37004BF334 /* PhoneAgentApp.swift in Sources */,
+				511805AE2EEADD37004BF334 /* AgentAPI.swift in Sources */,
+				511805AC2EEADD37004BF334 /* Stores.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
