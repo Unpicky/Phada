@@ -6,20 +6,191 @@ struct ContentView: View {
 
     var body: some View {
         TabView {
-            ChatScreen(api: env.api)
+            TodayScreen(api: env.api)
                 .id(env.baseURLString)
-                .tabItem { Label("Chat", systemImage: "message") }
+                .tabItem { Label("Today", systemImage: "sun.max") }
             UploadsScreen(api: env.api)
                 .id(env.baseURLString)
-                .tabItem { Label("Uploads", systemImage: "tray.and.arrow.down") }
+                .tabItem { Label("Knowledge", systemImage: "tray.and.arrow.down") }
             RemindersScreen(api: env.api)
                 .id(env.baseURLString)
                 .tabItem { Label("Reminders", systemImage: "bell") }
-            LogsScreen(api: env.api)
-                .id(env.baseURLString)
-                .tabItem { Label("Logs", systemImage: "waveform") }
             SettingsScreen()
                 .tabItem { Label("Settings", systemImage: "gear") }
+        }
+    }
+}
+
+struct TodayScreen: View {
+    @EnvironmentObject private var env: AgentEnvironment
+    @StateObject private var remindersStore: RemindersStore
+    @State private var planText: String = ""
+    @State private var isPlanning = false
+    @State private var planError: String?
+    @State private var showingChat = false
+
+    init(api: AgentAPI) {
+        _remindersStore = StateObject(wrappedValue: RemindersStore(api: api))
+    }
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    header
+
+                    planSection
+
+                    remindersSection
+
+                    knowledgeSection
+
+                    Button {
+                        showingChat = true
+                    } label: {
+                        HStack {
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("Ask or adjust")
+                                    .font(.headline)
+                                Text("Chat with your agent, uses your Knowledge uploads.")
+                                    .font(.subheadline)
+                                    .foregroundColor(.secondary)
+                            }
+                            Spacer()
+                            Image(systemName: "arrow.forward.circle.fill")
+                                .font(.title2)
+                                .foregroundColor(.accentColor)
+                        }
+                        .padding()
+                        .background(.thinMaterial)
+                        .cornerRadius(14)
+                    }
+                }
+                .padding()
+            }
+            .navigationTitle("Today")
+            .task { await remindersStore.refresh() }
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button {
+                        Task { await remindersStore.refresh() }
+                    } label: {
+                        Image(systemName: "arrow.clockwise")
+                    }
+                    .disabled(remindersStore.isLoading)
+                }
+            }
+            .sheet(isPresented: $showingChat) {
+                NavigationStack {
+                    ChatScreen(api: env.api)
+                }
+            }
+        }
+    }
+
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text(greeting())
+                .font(.largeTitle).bold()
+            Text("This app is where you talk to your personal agent about your day.")
+                .foregroundColor(.secondary)
+        }
+    }
+
+    private var planSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack {
+                Label("Here’s what we planned", systemImage: "checklist")
+                    .font(.headline)
+                Spacer()
+                if isPlanning {
+                    ProgressView()
+                } else {
+                    Button("Refresh") { generatePlan() }
+                        .font(.subheadline)
+                }
+            }
+            if !planText.isEmpty {
+                PlanCard(plan: planText)
+            } else {
+                Text("No plan yet. Ask the agent to draft a short plan for today.")
+                    .foregroundColor(.secondary)
+                    .font(.subheadline)
+            }
+            if let planError {
+                Text(planError)
+                    .font(.footnote)
+                    .foregroundColor(.red)
+            }
+        }
+    }
+
+    private var remindersSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Label("Upcoming reminders", systemImage: "bell.fill")
+                .font(.headline)
+            if remindersStore.reminders.isEmpty {
+                Text(remindersStore.isLoading ? "Loading..." : "No reminders yet")
+                    .foregroundColor(.secondary)
+            } else {
+                ForEach(remindersStore.reminders.prefix(3)) { reminder in
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text(reminder.note ?? reminder.name)
+                            .font(.subheadline).bold()
+                        Text(relTime(reminder.runAt))
+                            .font(.caption)
+                            .foregroundColor(.secondary)
+                    }
+                    .padding()
+                    .background(Color.orange.opacity(0.08))
+                    .cornerRadius(10)
+                }
+            }
+        }
+    }
+
+    private var knowledgeSection: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Label("Knowledge", systemImage: "tray.and.arrow.down")
+                .font(.headline)
+            Text("Your uploads power the answers. Add more in Knowledge to improve context.")
+                .font(.subheadline)
+                .foregroundColor(.secondary)
+        }
+    }
+
+    private func greeting() -> String {
+        let hour = Calendar.current.component(.hour, from: Date())
+        switch hour {
+        case 5..<12: return "Good morning"
+        case 12..<17: return "Good afternoon"
+        case 17..<22: return "Good evening"
+        default: return "Welcome back"
+        }
+    }
+
+    private func relTime(_ date: Date) -> String {
+        let formatter = RelativeDateTimeFormatter()
+        formatter.unitsStyle = .short
+        return formatter.localizedString(for: date, relativeTo: Date())
+    }
+
+    private func generatePlan() {
+        guard !isPlanning else { return }
+        planError = nil
+        isPlanning = true
+        Task {
+            do {
+                let response = try await env.api.createPlan(description: "help me organize my day", window: "today")
+                await MainActor.run {
+                    planText = response.plan
+                }
+            } catch {
+                await MainActor.run {
+                    planError = error.localizedDescription
+                }
+            }
+            await MainActor.run { isPlanning = false }
         }
     }
 }
@@ -60,8 +231,11 @@ struct ChatScreen: View {
                 }
 
                 VStack(alignment: .leading, spacing: 8) {
+                    Text("Answers use your Knowledge uploads when relevant.")
+                        .font(.caption)
+                        .foregroundColor(.secondary)
                     HStack {
-                        TextField("Ask something", text: $draft, axis: .vertical)
+                        TextField("Ask anything", text: $draft, axis: .vertical)
                             .textFieldStyle(.roundedBorder)
                             .focused($inputFocused)
                         Button(action: sendDraft) {
@@ -170,7 +344,7 @@ struct UploadsScreen: View {
                     }
                 }
             }
-            .navigationTitle("Uploads")
+            .navigationTitle("Knowledge")
             .task { await store.refresh() }
             .refreshable { await store.refresh() }
             .fileImporter(
